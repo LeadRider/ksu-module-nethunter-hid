@@ -1,9 +1,9 @@
 id=nethunter-hid
-name=NetHunter HID Fix (LH8n)
+name=NetHunter USB HID
 version=1.0
 versionCode=1
 author=SuiKernel / LeadRider
-description=Auto-enables HID (adb+hid keyboard/mouse) on boot for NetHunter USB Arsenal on kernels without DEVTMPFS (LH8n). Robust fallback when usbarsenal fails.
+description=Auto-enables USB HID (keyboard/mouse) for NetHunter USB Arsenal on boot. Fallback for kernels without DEVTMPFS.
 homepage=https://github.com/LeadRider/ksu-module-nethunter-hid
 support=https://github.com/LeadRider/ksu-module-nethunter-hid/issues
 updateJson=https://raw.githubusercontent.com/LeadRider/ksu-module-nethunter-hid/main/update.json

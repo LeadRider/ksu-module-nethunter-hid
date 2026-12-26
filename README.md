@@ -1,4 +1,4 @@
-# KernelSU Module: NetHunter HID Fix (LH8n)
+# KernelSU Module: NetHunter USB HID
 
 KernelSU-Next module for **TECNO POVA 5 Pro 5G (LH8n)** that enables NetHunter USB Arsenal/HID on kernels built without `CONFIG_DEVTMPFS`.
 
