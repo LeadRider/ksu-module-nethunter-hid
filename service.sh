@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# NetHunter HID fix: auto-enable HID (adb,hid) on boot for LH8n.
+# NetHunter HID fix: auto-enable HID (adb+hid keyboard/mouse) on boot for LH8n.
 # Needed because kernel has no DEVTMPFS and Android doesn't expose HID by default.
 
 while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done
@@ -11,15 +11,16 @@ ARSENAL=/data/data/com.offsec.nethunter/scripts/usbarsenal
 ARSENAL2=/data/local/tmp/usbarsenal
 LOG=/data/local/tmp/nethunter-hid.log
 
-# already configured?
-if [ -e "$G/functions/hid.0/dev" ] && [ -c /dev/hidg0 ]; then
+# already configured? still fix dev nodes (no DEVTMPFS / wrong nodes possible)
+if [ -e "$G/functions/hid.0/dev" ]; then
   for idx in 0 1; do
     hf=$G/functions/hid.$idx
     [ -e "$hf/dev" ] || continue
     majmin=$(cat "$hf/dev" 2>/dev/null)
     maj=${majmin%%:*}; min=${majmin##*:}
     [ -n "$maj" ] && [ -n "$min" ] || continue
-    [ -c /dev/hidg$idx ] || mknod /dev/hidg$idx c "$maj" "$min" 2>/dev/null
+    rm -f /dev/hidg$idx 2>/dev/null
+    mknod /dev/hidg$idx c "$maj" "$min" 2>/dev/null
     chmod 666 /dev/hidg$idx 2>/dev/null
   done
   exit 0
@@ -48,7 +49,6 @@ if [ ! -e "$G/functions/hid.0/dev" ]; then
   printf '\x05\x01\x09\x02\xa1\x01\x09\x01\xa1\x00\x05\x09\x19\x01\x29\x05\x15\x00\x25\x01\x95\x05\x75\x01\x81\x02\x95\x01\x75\x03\x81\x01\x05\x01\x09\x30\x09\x31\x09\x38\x15\x81\x25\x7f\x75\x08\x95\x03\x81\x06\xc0\xc0' > $G/functions/hid.1/report_desc
   [ -e $CFG/f3 ] || ln -s $G/functions/hid.0 $CFG/f3 2>/dev/null
   [ -e $CFG/f4 ] || ln -s $G/functions/hid.1 $CFG/f4 2>/dev/null
-  # if no f1/f2 existed (unusual), don't break; just bind
   echo "$UDC_NAME" > $G/UDC 2>/dev/null
   sleep 1
 fi
