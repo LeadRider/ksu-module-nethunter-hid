@@ -3,10 +3,9 @@
 KernelSU-Next module for **TECNO POVA 5 Pro 5G (LH8n)** that enables NetHunter USB Arsenal/HID on kernels built without `CONFIG_DEVTMPFS`.
 
 ## What it does
-- Tries to enable HID via NetHunter `usbarsenal` (`adb,hid`) on boot.
-- Falls back to manual configfs HID setup if `usbarsenal` fails (busybox/readlink incompatibility).
+- Configures HID directly via USB configfs on boot (no dependency on NetHunter's `usbarsenal` shell script).
 - Creates `/dev/hidg0` (keyboard) and `/dev/hidg1` (mouse) with correct major/minor and `666` perms.
-- Preserves existing USB config (adb/mtp) when applying manual fallback.
+- Preserves existing USB config (adb/mtp) when adding HID.
 
 ## Why
 On this kernel (`5.10.252-SuiKernel-master-KSUN+`) DEVTMPFS is disabled, so hid gadget nodes are not auto-created. NetHunter USB Arsenal expects `/dev/hidg0/1`.
