@@ -18,7 +18,7 @@
 
 ## Overview
 
-**LeadRider NetHunter HID Fix** is a KernelSU module designed to address HID gadget device-node handling issues on the TECNO POVA 5 Pro 5G (LH8n).
+**LeadRider NetHunter HID** is a KernelSU module designed to address HID gadget device-node handling issues on the TECNO POVA 5 Pro 5G (LH8n).
 
 The module is intended for NetHunter HID functionality on kernels where the required device-node handling is not provided by `DEVTMPFS`.
 
@@ -118,7 +118,7 @@ Check the USB gadget configuration and confirm that the device is connected in t
 
 ## Project
 
-**LeadRider NetHunter HID Fix**
+**LeadRider NetHunter HID**
 
 Repository:
 https://github.com/LeadRider/ksu-module-nethunter-hid
