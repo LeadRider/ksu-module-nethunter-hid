@@ -1,4 +1,4 @@
-# LeadRider NetHunter HID
+# KernelSU Module: NetHunter HID
 
 ![LeadRider NetHunter HID Banner](https://raw.githubusercontent.com/LeadRider/ksu-module-nethunter-hid/main/banner.jpg)
 
